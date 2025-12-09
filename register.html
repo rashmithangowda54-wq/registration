@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Registration</title>
+
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #6a11cb, #2575fc);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0;
+    }
+    .container {
+        width: 450px;
+        background: #ffffffdd;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        animation: slide 0.5s ease-in-out;
+    }
+    @keyframes slide {
+        from { opacity: 0; transform: translateY(40px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #222;
+        font-size: 26px;
+    }
+    label {
+        font-weight: bold;
+        color: #333;
+        margin-top: 10px;
+        display: block;
+    }
+    input, textarea, select {
+        width: 100%;
+        padding: 10px;
+        margin: 6px 0 15px;
+        border-radius: 8px;
+        border: 1px solid #aaa;
+        font-size: 15px;
+    }
+    textarea {
+        resize: none;
+        height: 70px;
+    }
+    .gender-box {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 15px;
+        font-size: 14px;
+    }
+    button {
+        width: 100%;
+        padding: 12px;
+        background: #2575fc;
+        border: none;
+        color: white;
+        font-size: 18px;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #184bcc;
+    }
+    .data-box {
+        display: none;
+    }
+    .info {
+        background: #f7f7f7;
+        padding: 12px;
+        margin: 8px 0;
+        border-radius: 5px;
+        font-size: 15px;
+        border-left: 4px solid #2575fc;
+    }
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Registration Form Section -->
+    <div id="registerForm">
+        <h2>Registration Form</h2>
+
+        <label>Full Name</label>
+        <input type="text" id="name">
+
+        <label>Username</label>
+        <input type="text" id="username">
+
+        <label>Password</label>
+        <input type="password" id="password">
+
+        <label>Gender</label>
+        <div class="gender-box">
+            <label><input type="radio" name="gender" value="Male"> Male</label>
+            <label><input type="radio" name="gender" value="Female"> Female</label>
+            <label><input type="radio" name="gender" value="Other"> Other</label>
+        </div>
+
+        <label>DOB</label>
+        <input type="date" id="dob">
+
+        <label>Email</label>
+        <input type="email" id="email">
+
+        <label>Phone</label>
+        <input type="text" id="phone">
+
+        <label>Address</label>
+        <textarea id="address"></textarea>
+
+        <button onclick="submitForm()">Submit</button>
+    </div>
+
+    <!-- Display Data Section -->
+    <div id="dataPage" class="data-box">
+        <h2>Registered Information</h2>
+
+        <div class="info" id="showName"></div>
+        <div class="info" id="showUsername"></div>
+        <div class="info" id="showGender"></div>
+        <div class="info" id="showDOB"></div>
+        <div class="info" id="showEmail"></div>
+        <div class="info" id="showPhone"></div>
+        <div class="info" id="showAddress"></div>
+
+        <button onclick="goBack()">Register Another</button>
+    </div>
+
+</div>
+
+<script>
+function submitForm() {
+    const name = document.getElementById("name").value;
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+    const dob = document.getElementById("dob").value;
+    const email = document.getElementById("email").value;
+    const phone = document.getElementById("phone").value;
+    const address = document.getElementById("address").value;
+    const gender = document.querySelector("input[name='gender']:checked");
+
+    if (!name || !username || !password || !dob || !email || !phone || !address || !gender) {
+        alert("Please fill all details!");
+        return;
+    }
+
+    document.getElementById("showName").innerHTML = `<strong>Name:</strong> ${name}`;
+    document.getElementById("showUsername").innerHTML = `<strong>Username:</strong> ${username}`;
+    document.getElementById("showGender").innerHTML = `<strong>Gender:</strong> ${gender.value}`;
+    document.getElementById("showDOB").innerHTML = `<strong>DOB:</strong> ${dob}`;
+    document.getElementById("showEmail").innerHTML = `<strong>Email:</strong> ${email}`;
+    document.getElementById("showPhone").innerHTML = `<strong>Phone:</strong> ${phone}`;
+    document.getElementById("showAddress").innerHTML = `<strong>Address:</strong> ${address}`;
+
+    document.getElementById("registerForm").style.display = "none";
+    document.getElementById("dataPage").style.display = "block";
+}
+
+function goBack() {
+    document.getElementById("registerForm").style.display = "block";
+    document.getElementById("dataPage").style.display = "none";
+    document.querySelectorAll("input").forEach(input => input.value = "");
+    document.getElementById("address").value = "";
+}
+</script>
+
+</body>
+</html>
